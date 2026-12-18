@@ -1,0 +1,20 @@
+# fly.toml app configuration file generated for ioidiaone-web-late-surf-8583 on 2026-12-18T15:55:36+05:30
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'ioidiaone-web'
+primary_region = 'sin'
+
+[build]
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
+
+[[vm]]
+  memory = '1gb'
+  cpus = 1

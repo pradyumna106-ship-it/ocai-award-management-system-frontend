@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || "",
+  baseURL: "/api",
   headers: {
     "Content-Type": "application/json",
   },
@@ -12,9 +12,11 @@ const API = axios.create({
 API.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem("ocai_token");
+
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
+
     return config;
   },
   (error) => Promise.reject(error)
@@ -36,12 +38,12 @@ API.interceptors.response.use(
 
 export const authService = {
   register: async (data) => {
-    const response = await API.post("/api/auth/register", data);
+    const response = await API.post("/auth/register", data);
     return response.data;
   },
 
   login: async (data) => {
-    const response = await API.post("/api/auth/login", data);
+    const response = await API.post("/auth/login", data);
 
     const { token, user } = response.data;
 
@@ -53,29 +55,32 @@ export const authService = {
 };
 
 export const awardService = {
-  list: () => API.get("/api/awards"),
-  delete: (id) => API.delete(`/api/admin/awards/${id}`),
-  update: (id, data) => API.patch(`/api/admin/awards/${id}`, data),
-  create: (data) => API.post("/api/admin/awards", data),
+  list: () => API.get("/awards"),
+  delete: (id) => API.delete(`/admin/awards/${id}`),
+  update: (id, data) => API.patch(`/admin/awards/${id}`, data),
+  create: (data) => API.post("/admin/awards", data),
 };
 
 export const nominationService = {
-  create: (data) => API.post("/api/nominations", data),
-  mine: () => API.get("/api/nominations/me"),
-  list: () => API.get("/api/nominations"),
-  get: (id) => API.get(`/api/nominations/${id}`),
-  updateStatus: (id, data) => API.patch(`/api/nominations/${id}/status`, data),
+  create: (data) => API.post("/nominations", data),
+  mine: () => API.get("/nominations/me"),
+  list: () => API.get("/nominations"),
+  get: (id) => API.get(`/nominations/${id}`),
+  updateStatus: (id, data) =>
+    API.patch(`/nominations/${id}/status`, data),
 };
 
 export const adminService = {
-  dashboard:  () => API.get("/api/admin/dashboard"),
-  nominations: () => API.get("/api/admin/nominations"),
-  updateNomination: (id, data) =>  API.patch(`/api/admin/nominations/${id}/status`, data),
-  createAward: (data) =>  API.post(`/api/admin/awards`, data),
-  updateAward: (id, data) => API.patch(`/api/admin/awards/${id}`, data),
-  deleteAward: (id) => API.delete(`/api/admin/awards/${id}`),
-  users: () => API.get("/api/admin/users"),
-  userDetail: (id) => API.get(`/api/admin/users/${id}`),
+  dashboard: () => API.get("/admin/dashboard"),
+  nominations: () => API.get("/admin/nominations"),
+  updateNomination: (id, data) =>
+    API.patch(`/admin/nominations/${id}/status`, data),
+  createAward: (data) => API.post("/admin/awards", data),
+  updateAward: (id, data) =>
+    API.patch(`/admin/awards/${id}`, data),
+  deleteAward: (id) => API.delete(`/admin/awards/${id}`),
+  users: () => API.get("/admin/users"),
+  userDetail: (id) => API.get(`/admin/users/${id}`),
 };
 
 export default API;
