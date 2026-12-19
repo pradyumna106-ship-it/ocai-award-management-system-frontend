@@ -86,7 +86,7 @@ export default function CustomerDashboard() {
               value={status}
               onChange={(e) => setStatus(e.target.value)}
             >
-              {["All", "Pending", "Accepted", "Rejected"].map((item) => (
+              {["All", "Pending", "Approved", "Rejected"].map((item) => (
                 <option key={item}>{item}</option>
               ))}
             </select>
