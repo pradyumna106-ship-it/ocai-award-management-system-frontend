@@ -50,6 +50,7 @@ export default function AuthPage({ mode }) {
             name: form.name,
             email: form.email,
             password: form.password,
+            role: form.role
           });
           console.log("loggedInUser:", loggedInUser)
       toast.success(
@@ -138,6 +139,17 @@ export default function AuthPage({ mode }) {
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
+            </Field>
+            <Field label="User role" required error={errors.role}>
+              <select
+                className="input"
+                value={form.role}
+                onChange={(e) => setForm({ ...form, role: e.target.value })}
+              >
+                <option value="">Select a role</option>
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+              </select>
             </Field>
             {!isLogin && (
               <Field label="Confirm password" required error={errors.confirmPassword}>
